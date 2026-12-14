@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Académico - Licenciatura en Negocios Internacionales (UCSD)</title>
+<style>
+  :root {
+    --primary: #0f3d5e;
+    --primary-dark: #09273d;
+    --accent: #137a52;
+    --accent-hover: #0e5d3e;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --warn-bg: #fef9c3;
+    --warn-text: #854d0e;
+    --danger-bg: #fee2e2;
+    --danger-text: #991b1b;
+    --info-bg: #e0f2fe;
+    --info-text: #075985;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #09273d 0%, #0f3d5e 45%, #137a52 100%);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* LOGIN */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .login-card {
+    background: var(--card);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .login-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+  }
+
+  .login-header h1 {
+    font-size: 23px;
+    margin-bottom: 6px;
+  }
+
+  .login-header p {
+    font-size: 13.5px;
+    opacity: 0.9;
+  }
+
+  .login-body {
+    padding: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--accent);
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .error-msg {
+    color: var(--danger-text);
+    background: var(--danger-bg);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  /* APP */
+  #appScreen {
+    background: var(--bg);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  .topbar {
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .student-info h2 {
+    font-size: 18px;
+  }
+
+  .student-info p {
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .status-pill {
+    font-size: 12px;
+    background: rgba(19, 122, 82, 0.25);
+    color: #86efac;
+    border: 1px solid rgba(134, 239, 172, 0.35);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+
+  /* TABS */
+  .tabs-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(15, 61, 94, 0.25);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .stat-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .progress-box {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 18px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 16px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.3s ease;
+  }
+
+  .controls-bar {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .controls-bar input,
+  .controls-bar select {
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fff;
+  }
+
+  .controls-bar input {
+    flex: 1 1 220px;
+  }
+
+  .courses-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .course-row {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .course-main {
+    flex: 1 1 280px;
+  }
+
+  .course-code {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .course-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 2px 0;
+  }
+
+  .course-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .course-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .grade-select {
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #fff;
+  }
+
+  .btn-term {
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    color: var(--primary);
+    transition: all 0.15s;
+  }
+
+  .btn-term.in-term {
+    background: var(--info-bg);
+    border-color: #38bdf8;
+    color: var(--info-text);
+  }
+
+  .pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .pill-pending {
+    background: #f1f5f9;
+    color: var(--muted);
+  }
+
+  .pill-approved {
+    background: var(--success-bg);
+    color: var(--success-text);
+  }
+
+  .pill-failed {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+  }
+
+  /* SIMULADOR DE CUATRIMESTRE */
+  .sim-panel {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+  }
+
+  .sim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .sim-header h3 {
+    font-size: 17px;
+    color: var(--primary-dark);
+  }
+
+  .sim-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .sim-add-row select {
+    flex: 1 1 260px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fff;
+  }
+
+  .btn-add-sim {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-clear-sim {
+    background: #f1f5f9;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .goal-box {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+
+  .goal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .goal-controls label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .goal-controls select {
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #fff;
+  }
+
+  .goal-result {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--info-bg);
+    color: var(--info-text);
+    font-weight: 600;
+  }
+
+  .goal-result.ok {
+    background: var(--success-bg);
+    color: var(--success-text);
+  }
+
+  .goal-result.warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  .btn-remove {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="badge-top">CONTROL DE PENSUM E ÍNDICE • 2018-1</div>
+        <h1>Lic. en Negocios Internacionales</h1>
+        <p>Facultad de Ciencias Económicas y Administrativas • UCSD</p>
+      </div>
+      <div class="login-body">
+        <div id="loginError" class="error-msg hidden"></div>
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+          <div class="form-group">
+            <label for="studentName">Nombre Completo</label>
+            <input type="text" id="studentName" placeholder="Ej. Carlos Andrés Gómez" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="studentId">Matrícula Universitaria</label>
+            <input type="text" id="studentId" placeholder="Ej. 2024-0318" autocomplete="username" required>
+          </div>
+          <button type="submit" class="btn-primary">Ingresar a mi Pensum →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA PRINCIPAL DEL PORTAL -->
+  <section id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="student-info">
+        <h2 id="displayName">Estudiante</h2>
+        <p id="displayId">Matrícula: ---</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="saveStatus">Guardado en este dispositivo</span>
+        <button type="button" class="btn-secondary" onclick="switchStudent()">Cambiar estudiante</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- NAVEGACIÓN DE SECCIONES -->
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" id="tabPensumBtn" onclick="switchTab('pensum')">Mi Pensum Historial</button>
+        <button type="button" class="tab-btn" id="tabTermBtn" onclick="switchTab('term')">Mi Cuatrimestre y Proyección</button>
+      </div>
+
+      <!-- SECCIÓN 1: PENSUM HISTORIAL -->
+      <div id="pensumSection">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Índice Acumulado (4.0)</div>
+            <div class="stat-value" id="gpaValue">0.00</div>
+            <div class="stat-sub" id="honorText">Sin asignaturas calificadas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Créditos Aprobados</div>
+            <div class="stat-value" id="creditsApproved">0 / 193</div>
+            <div class="stat-sub" id="creditsRemaining">Faltan 193 créditos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Materias Completadas</div>
+            <div class="stat-value" id="coursesApproved">0 / 61</div>
+            <div class="stat-sub" id="coursesRemaining">Te faltan 61 materias</div>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>Progreso General de la Carrera (Cód. 5211210)</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <input type="text" id="searchInput" placeholder="Buscar por clave, nombre o prerrequisito..." oninput="renderCourses()">
+          <select id="yearFilter" onchange="renderCourses()">
+            <option value="ALL">Todos los años</option>
+            <option value="1er Año">1er Año</option>
+            <option value="2do Año">2do Año</option>
+            <option value="3er Año">3er Año</option>
+          </select>
+          <select id="statusFilter" onchange="renderCourses()">
+            <option value="ALL">Todas las materias</option>
+            <option value="APPROVED">Aprobadas</option>
+            <option value="PENDING">Pendientes</option>
+            <option value="FAILED">Reprobadas (F)</option>
+          </select>
+        </div>
+
+        <div id="coursesList" class="courses-list"></div>
+      </div>
+
+      <!-- SECCIÓN 2: SIMULADOR DE CUATRIMESTRE ACTUAL -->
+      <div id="termSection" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Índice Actual</div>
+            <div class="stat-value" id="simCurrentGpa">0.00</div>
+            <div class="stat-sub" id="simCurrentCredits">0 créditos cursados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Índice del Cuatrimestre</div>
+            <div class="stat-value" id="simTermGpa">0.00</div>
+            <div class="stat-sub" id="simTermCredits">0 créditos inscritos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Nuevo Índice Proyectado</div>
+            <div class="stat-value" id="simProjectedGpa">0.00</div>
+            <div class="stat-sub" id="simProjectedHonor">Selecciona notas para simular</div>
+          </div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-header">
+            <h3>Materias inscritas este cuatrimestre</h3>
+            <button type="button" class="btn-clear-sim" onclick="clearTerm()">Limpiar cuatrimestre</button>
+          </div>
+
+          <div class="sim-add-row">
+            <select id="termCourseSelect"></select>
+            <button type="button" class="btn-add-sim" onclick="addSelectedToTerm()">+ Agregar materia</button>
+          </div>
+
+          <div id="termCoursesList" class="courses-list"></div>
+
+          <div class="goal-box">
+            <div class="goal-controls">
+              <label for="targetGpaSelect">Meta de índice acumulado deseado:</label>
+              <select id="targetGpaSelect" onchange="updateTermSimulation()">
+                <option value="3.00">3.00 (Bueno)</option>
+                <option value="3.20">3.20 (Cum Laude)</option>
+                <option value="3.50" selected>3.50 (Magna Cum Laude)</option>
+                <option value="3.80">3.80 (Summa Cum Laude)</option>
+                <option value="3.90">3.90 (Excelencia)</option>
+              </select>
+            </div>
+            <div id="goalAnalysis" class="goal-result">
+              Agrega las materias que estás cursando este cuatrimestre para calcular cuántas necesitas pasar en A y qué pasa si sacas B.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+<script>
+const PENSUM = [
+  // PRIMER AÑO - Primer Período (Enero-Abril) -> 6 materias | 20 CR
+  { code: "ORI-100", name: "ORIENTACIÓN UNIVERSITARIA", credits: 2, year: "1er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+  { code: "MAT-101", name: "MATEMÁTICA SUPERIOR I", credits: 4, year: "1er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+  { code: "ESP-101", name: "ESPAÑOL I", credits: 4, year: "1er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+  { code: "NIN-101", name: "INTRODUCCIÓN A LA GESTIÓN DE NEGOCIOS", credits: 3, year: "1er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+  { code: "ADM-050", name: "PRINCIPIOS DE ADMINISTRACIÓN", credits: 3, year: "1er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+  { code: "HIS-304", name: "HISTORIA CRÍTICA DOMINICANA", credits: 4, year: "1er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+
+  // PRIMER AÑO - Segundo Período (Mayo-Agosto) -> 7 materias | 24 CR
+  { code: "SOC-100", name: "INTRODUCCIÓN AL ESTUDIO DE LAS CIENCIAS SOCIALES", credits: 3, year: "1er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+  { code: "CON-101", name: "CONTABILIDAD I", credits: 4, year: "1er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+  { code: "MAT-102", name: "MATEMÁTICA SUPERIOR II", credits: 4, year: "1er Año", period: "2do Periodo (May-Ago)", prereq: "MAT-101" },
+  { code: "ESP-102", name: "ESPAÑOL II", credits: 4, year: "1er Año", period: "2do Periodo (May-Ago)", prereq: "ESP-101" },
+  { code: "ECO-101", name: "ECONOMÍA I", credits: 3, year: "1er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+  { code: "BIO-500", name: "SER HUMANO Y NATURALEZA", credits: 3, year: "1er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+  { code: "IDI-700", name: "INGLÉS I", credits: 3, year: "1er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+
+  // PRIMER AÑO - Tercer Período (Septiembre-Diciembre) -> 7 materias | 22 CR
+  { code: "NIN-102", name: "NEGOCIOS INTERNACIONALES I", credits: 3, year: "1er Año", period: "3er Periodo (Sep-Dic)", prereq: "NIN-101" },
+  { code: "IDI-701", name: "INGLÉS II", credits: 3, year: "1er Año", period: "3er Periodo (Sep-Dic)", prereq: "IDI-700" },
+  { code: "MER-050", name: "MERCADOTECNIA (*Simulación Marketplace)", credits: 3, year: "1er Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+  { code: "CON-102", name: "CONTABILIDAD II", credits: 4, year: "1er Año", period: "3er Periodo (Sep-Dic)", prereq: "CON-101" },
+  { code: "EST-111", name: "ESTADÍSTICA DESCRIPTIVA", credits: 3, year: "1er Año", period: "3er Periodo (Sep-Dic)", prereq: "MAT-101" },
+  { code: "TEO-100", name: "FUNDAMENTOS DE TEOLOGÍA", credits: 3, year: "1er Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+  { code: "TEO-200", name: "DOCTRINA SOCIAL DE LA IGLESIA", credits: 3, year: "1er Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+
+  // SEGUNDO AÑO - Primer Período (Enero-Abril) -> 7 materias | 22 CR
+  { code: "NIN-103", name: "NEGOCIOS INTERNACIONALES II", credits: 3, year: "2do Año", period: "1er Periodo (Ene-Abr)", prereq: "NIN-102" },
+  { code: "DER-100", name: "FUNDAMENTOS DE DERECHO", credits: 3, year: "2do Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+  { code: "ECO-412", name: "ECONOMÍA DOMINICANA", credits: 3, year: "2do Año", period: "1er Periodo (Ene-Abr)", prereq: "ECO-101" },
+  { code: "MAT-411", name: "MATEMÁTICA FINANCIERA I", credits: 4, year: "2do Año", period: "1er Periodo (Ene-Abr)", prereq: "MAT-102" },
+  { code: "NIN-104", name: "COMERCIO INTERNACIONAL", credits: 3, year: "2do Año", period: "1er Periodo (Ene-Abr)", prereq: "NIN-101" },
+  { code: "NIN-106", name: "MERCADEO INTERNACIONAL", credits: 3, year: "2do Año", period: "1er Periodo (Ene-Abr)", prereq: "MER-050" },
+  { code: "IDI-702", name: "INGLÉS III", credits: 3, year: "2do Año", period: "1er Periodo (Ene-Abr)", prereq: "IDI-701" },
+
+  // SEGUNDO AÑO - Segundo Período (Mayo-Agosto) -> 7 materias | 22 CR
+  { code: "MAT-412", name: "MATEMÁTICA FINANCIERA II", credits: 4, year: "2do Año", period: "2do Periodo (May-Ago)", prereq: "MAT-411" },
+  { code: "IDI-740", name: "INGLÉS PARA NEGOCIOS I", credits: 3, year: "2do Año", period: "2do Periodo (May-Ago)", prereq: "IDI-702" },
+  { code: "NIN-105", name: "PLANEACIÓN ESTRATÉGICA INTERNACIONAL (*Simulación Marketplace)", credits: 3, year: "2do Año", period: "2do Periodo (May-Ago)", prereq: "NIN-103" },
+  { code: "FIL-320", name: "METODOLOGÍA DE LA INVESTIGACIÓN", credits: 3, year: "2do Año", period: "2do Periodo (May-Ago)", prereq: "EST-111" },
+  { code: "ADM-212", name: "GESTIÓN DEL TALENTO HUMANO", credits: 3, year: "2do Año", period: "2do Periodo (May-Ago)", prereq: "ADM-050" },
+  { code: "DIP-615", name: "DERECHO INTERNACIONAL PRIVADO I", credits: 3, year: "2do Año", period: "2do Periodo (May-Ago)", prereq: "DER-100" },
+  { code: "NIN-108", name: "REGULACIÓN COMERCIAL Y POLÍTICAS INTERNACIONALES", credits: 3, year: "2do Año", period: "2do Periodo (May-Ago)", prereq: "NIN-102" },
+
+  // SEGUNDO AÑO - Tercer Período (Septiembre-Diciembre) -> 7 materias | 22 CR
+  { code: "GEO-408", name: "GEOGRAFÍA POLÍTICA Y ECONÓMICA", credits: 3, year: "2do Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+  { code: "NIN-107", name: "GESTIÓN INTERNACIONAL DEL TALENTO HUMANO", credits: 3, year: "2do Año", period: "3er Periodo (Sep-Dic)", prereq: "ADM-212" },
+  { code: "NIN-110", name: "LOGÍSTICA OPERATIVA EXPORTACIÓN E IMPORTACIÓN", credits: 3, year: "2do Año", period: "3er Periodo (Sep-Dic)", prereq: "NIN-108" },
+  { code: "ECO-448", name: "ANÁLISIS DE COSTOS", credits: 4, year: "2do Año", period: "3er Periodo (Sep-Dic)", prereq: "CON-102" },
+  { code: "NIN-111", name: "FINANZAS INTERNACIONALES", credits: 3, year: "2do Año", period: "3er Periodo (Sep-Dic)", prereq: "MAT-412" },
+  { code: "NIN-109", name: "CONTRATACIÓN INTERNACIONAL", credits: 3, year: "2do Año", period: "3er Periodo (Sep-Dic)", prereq: "DIP-615" },
+  { code: "NIN-112", name: "INTEGRACIÓN ECONÓMICA ESTADOS UNIDOS Y LATINOAMÉRICA", credits: 3, year: "2do Año", period: "3er Periodo (Sep-Dic)", prereq: "NIN-102" },
+
+  // TERCER AÑO - Primer Período (Enero-Abril) -> 7 materias | 21 CR
+  { code: "ADM-335", name: "ADMINISTRACIÓN ESTRATÉGICA DE PROYECTOS Y PROCESOS", credits: 3, year: "3er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+  { code: "NIN-113", name: "INTEGRACIÓN ECONÓMICA DE ASIA-PACÍFICO Y UNIÓN EUROPEA", credits: 3, year: "3er Año", period: "1er Periodo (Ene-Abr)", prereq: "NIN-102" },
+  { code: "NIN-114", name: "TECNOLOGÍA DE LA INFORMACIÓN Y COMUNICACIÓN EN LOS NEGOCIOS INTERNACIONALES", credits: 4, year: "3er Año", period: "1er Periodo (Ene-Abr)", prereq: "NIN-102" },
+  { code: "NIN-117", name: "NEGOCIACIÓN ESTRATÉGICA INTERNACIONAL (*Simulación Marketplace)", credits: 3, year: "3er Año", period: "1er Periodo (Ene-Abr)", prereq: "NIN-105" },
+  { code: "NIN-116", name: "NEGOCIACIONES INTERNACIONALES Y PROTOCOLO", credits: 3, year: "3er Año", period: "1er Periodo (Ene-Abr)", prereq: "NIN-108" },
+  { code: "NIN-119", name: "INTERNACIONALIZACIÓN DE LA EMPRESA", credits: 3, year: "3er Año", period: "1er Periodo (Ene-Abr)", prereq: "NIN-106" },
+  { code: "ELEC-001", name: "ELECTIVA I (NIN-124 Resp. Social Corp. Int. / NIN-125 Emprendimiento Int.)", credits: 2, year: "3er Año", period: "1er Periodo (Ene-Abr)", prereq: "Ninguno" },
+
+  // TERCER AÑO - Segundo Período (Mayo-Agosto) -> 7 materias | 20 CR
+  { code: "ECO-541", name: "FORMULACIÓN Y EVALUACIÓN DE PROYECTOS DE INVERSIÓN", credits: 4, year: "3er Año", period: "2do Periodo (May-Ago)", prereq: "ECO-101" },
+  { code: "NIN-120", name: "ARBITRAJE INTERNACIONAL", credits: 3, year: "3er Año", period: "2do Periodo (May-Ago)", prereq: "NIN-109" },
+  { code: "FIL-777", name: "ÉTICA PROFESIONAL", credits: 3, year: "3er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+  { code: "NIN-118", name: "GESTIÓN TRANSCULTURAL Y REPATRIADOS", credits: 3, year: "3er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+  { code: "NIN-121", name: "FISCALIDAD INTERNACIONAL", credits: 3, year: "3er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+  { code: "MET-900", name: "SEMINARIO DE ELABORACIÓN DE TESIS DE GRADO", credits: 2, year: "3er Año", period: "2do Periodo (May-Ago)", prereq: "FIL-320" },
+  { code: "ELEC-002", name: "ELECTIVA II (NIN-126 Gerencia y Liderazgo / NIN-128 Sistema SAP)", credits: 2, year: "3er Año", period: "2do Periodo (May-Ago)", prereq: "Ninguno" },
+
+  // TERCER AÑO - Tercer Período (Septiembre-Diciembre) -> 6 materias | 20 CR
+  { code: "NIN-122", name: "MERCADO BURSÁTIL", credits: 3, year: "3er Año", period: "3er Periodo (Sep-Dic)", prereq: "NIN-108" },
+  { code: "NIN-130", name: "COMUNICACIÓN PARA NEGOCIOS INTERNACIONALES", credits: 3, year: "3er Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+  { code: "NIN-123", name: "COMERCIO ELECTRÓNICO", credits: 3, year: "3er Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+  { code: "NIN-115", name: "GESTIÓN DE LA CALIDAD Y EL MEDIOAMBIENTE", credits: 3, year: "3er Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+  { code: "ELEC-003", name: "ELECTIVA III (NIN-127 Introd. al Mandarín / NIN-129 Fondo de Inversión)", credits: 2, year: "3er Año", period: "3er Periodo (Sep-Dic)", prereq: "Ninguno" },
+  { code: "NIN-900", name: "TESIS DE GRADO", credits: 6, year: "3er Año", period: "3er Periodo (Sep-Dic)", prereq: "MET-900" }
+];
+
+const GRADE_POINTS = {
+  "A": 4.0,
+  "B+": 3.5,
+  "B": 3.0,
+  "C+": 2.5,
+  "C": 2.0,
+  "F": 0.0
+};
+
+const STORAGE_PREFIX = "ucsd_negocios_int_";
+const memoryStore = {};
+let currentStudent = null;
+let studentGrades = {};
+let currentTermSim = {};
+
+function safeGet(key) {
+  try {
+    return window.localStorage.getItem(STORAGE_PREFIX + key);
+  } catch (e) {
+    return memoryStore[STORAGE_PREFIX + key] || null;
+  }
+}
+
+function safeSet(key, val) {
+  try {
+    window.localStorage.setItem(STORAGE_PREFIX + key, val);
+  } catch (e) {
+    memoryStore[STORAGE_PREFIX + key] = val;
+  }
+}
+
+function safeRemove(key) {
+  try {
+    window.localStorage.removeItem(STORAGE_PREFIX + key);
+  } catch (e) {
+    delete memoryStore[STORAGE_PREFIX + key];
+  }
+}
+
+function getHonorLabel(gpa) {
+  if (gpa >= 3.8) return "Mención Summa Cum Laude";
+  if (gpa >= 3.5) return "Mención Magna Cum Laude";
+  if (gpa >= 3.2) return "Mención Cum Laude";
+  return "En curso";
+}
+
+function handleLogin(event) {
+  if (event) event.preventDefault();
+  const nameInput = document.getElementById("studentName");
+  const idInput = document.getElementById("studentId");
+  const errorBox = document.getElementById("loginError");
+
+  const name = nameInput.value.trim();
+  const matricula = idInput.value.trim().toUpperCase();
+
+  if (!name || !matricula) {
+    errorBox.textContent = "Por favor escribe tu nombre completo y tu matrícula.";
+    errorBox.classList.remove("hidden");
+    return false;
+  }
+
+  errorBox.classList.add("hidden");
+  currentStudent = { name, matricula };
+  safeSet("active_student", JSON.stringify(currentStudent));
+
+  const savedGrades = safeGet("grades_" + matricula);
+  studentGrades = savedGrades ? JSON.parse(savedGrades) : {};
+
+  const savedTerm = safeGet("term_" + matricula);
+  currentTermSim = savedTerm ? JSON.parse(savedTerm) : {};
+
+  openApp();
+  return false;
+}
+
+function openApp() {
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("appScreen").classList.remove("hidden");
+  document.getElementById("displayName").textContent = currentStudent.name;
+  document.getElementById("displayId").textContent = "Matrícula: " + currentStudent.matricula + " • Lic. en Negocios Internacionales";
+  updateStatsAndRender();
+  renderTermSection();
+}
+
+function switchStudent() {
+  safeRemove("active_student");
+  currentStudent = null;
+  document.getElementById("appScreen").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("studentName").value = "";
+  document.getElementById("studentId").value = "";
+}
+
+function switchTab(tabName) {
+  const pensumSec = document.getElementById("pensumSection");
+  const termSec = document.getElementById("termSection");
+  const tabP = document.getElementById("tabPensumBtn");
+  const tabT = document.getElementById("tabTermBtn");
+
+  if (tabName === "term") {
+    pensumSec.classList.add("hidden");
+    termSec.classList.remove("hidden");
+    tabP.classList.remove("active");
+    tabT.classList.add("active");
+    renderTermSection();
+  } else {
+    termSec.classList.add("hidden");
+    pensumSec.classList.remove("hidden");
+    tabT.classList.remove("active");
+    tabP.classList.add("active");
+    updateStatsAndRender();
+  }
+}
+
+function saveTermSim() {
+  safeSet("term_" + currentStudent.matricula, JSON.stringify(currentTermSim));
+  const statusEl = document.getElementById("saveStatus");
+  statusEl.textContent = "Guardado ✓";
+}
+
+function toggleCourseInTerm(code) {
+  if (currentTermSim[code]) {
+    delete currentTermSim[code];
+  } else {
+    currentTermSim[code] = "A";
+  }
+  saveTermSim();
+  renderCourses();
+  renderTermSection();
+}
+
+function addSelectedToTerm() {
+  const sel = document.getElementById("termCourseSelect");
+  const code = sel.value;
+  if (!code) return;
+  currentTermSim[code] = "A";
+  saveTermSim();
+  renderCourses();
+  renderTermSection();
+}
+
+function removeFromTerm(code) {
+  delete currentTermSim[code];
+  saveTermSim();
+  renderCourses();
+  renderTermSection();
+}
+
+function clearTerm() {
+  currentTermSim = {};
+  saveTermSim();
+  renderCourses();
+  renderTermSection();
+}
+
+function setSimGrade(code, value) {
+  currentTermSim[code] = value;
+  saveTermSim();
+  updateTermSimulation();
+}
+
+function setGrade(code, value) {
+  if (!value) {
+    delete studentGrades[code];
+  } else {
+    studentGrades[code] = value;
+  }
+  safeSet("grades_" + currentStudent.matricula, JSON.stringify(studentGrades));
+  const statusEl = document.getElementById("saveStatus");
+  statusEl.textContent = "Guardado ✓";
+  updateStatsAndRender();
+}
+
+function getHistoricalStats() {
+  let weightedPoints = 0;
+  let gradedCredits = 0;
+  let approvedCredits = 0;
+  let approvedCourses = 0;
+
+  PENSUM.forEach(course => {
+    const grade = studentGrades[course.code];
+    if (grade && GRADE_POINTS[grade] !== undefined) {
+      weightedPoints += GRADE_POINTS[grade] * course.credits;
+      gradedCredits += course.credits;
+      if (grade !== "F") {
+        approvedCredits += course.credits;
+        approvedCourses += 1;
+      }
+    }
+  });
+
+  const gpa = gradedCredits > 0 ? (weightedPoints / gradedCredits) : 0;
+  return { weightedPoints, gradedCredits, approvedCredits, approvedCourses, gpa };
+}
+
+function updateStatsAndRender() {
+  const totalCredits = PENSUM.reduce((acc, c) => acc + c.credits, 0);
+  const totalCourses = PENSUM.length;
+  const { gradedCredits, approvedCredits, approvedCourses, gpa } = getHistoricalStats();
+
+  const remCredits = Math.max(0, totalCredits - approvedCredits);
+  const remCourses = Math.max(0, totalCourses - approvedCourses);
+  const percent = totalCredits > 0 ? Math.round((approvedCredits / totalCredits) * 100) : 0;
+
+  document.getElementById("gpaValue").textContent = gpa.toFixed(2);
+  document.getElementById("honorText").textContent = gradedCredits === 0 ? "Sin asignaturas calificadas" : getHonorLabel(gpa);
+
+  document.getElementById("creditsApproved").textContent = `${approvedCredits} / ${totalCredits}`;
+  document.getElementById("creditsRemaining").textContent = `Faltan ${remCredits} créditos`;
+
+  document.getElementById("coursesApproved").textContent = `${approvedCourses} / ${totalCourses}`;
+  document.getElementById("coursesRemaining").textContent = `Te faltan ${remCourses} materias`;
+
+  document.getElementById("progressPercent").textContent = `${percent}%`;
+  document.getElementById("progressBar").style.width = `${percent}%`;
+
+  renderCourses();
+}
+
+function renderCourses() {
+  const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+  const yearVal = document.getElementById("yearFilter").value;
+  const statusVal = document.getElementById("statusFilter").value;
+  const listEl = document.getElementById("coursesList");
+
+  const filtered = PENSUM.filter(course => {
+    const grade = studentGrades[course.code] || "";
+    const isApproved = grade !== "" && grade !== "F";
+    const isFailed = grade === "F";
+    const isPending = grade === "";
+
+    if (yearVal !== "ALL" && course.year !== yearVal) return false;
+    if (statusVal === "APPROVED" && !isApproved) return false;
+    if (statusVal === "FAILED" && !isFailed) return false;
+    if (statusVal === "PENDING" && !isPending) return false;
+
+    if (query) {
+      const matchCode = course.code.toLowerCase().includes(query);
+      const matchName = course.name.toLowerCase().includes(query);
+      const matchPrereq = (course.prereq || "").toLowerCase().includes(query);
+      if (!matchCode && !matchName && !matchPrereq) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="course-row"><p>No se encontraron materias con ese filtro.</p></div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(course => {
+    const grade = studentGrades[course.code] || "";
+    const inTerm = Boolean(currentTermSim[course.code]);
+    let pillClass = "pill-pending";
+    let pillText = "Pendiente";
+    if (grade === "F") {
+      pillClass = "pill-failed";
+      pillText = "Reprobada";
+    } else if (grade) {
+      pillClass = "pill-approved";
+      pillText = `Aprobada (${grade})`;
+    }
+
+    return `
+      <div class="course-row">
+        <div class="course-main">
+          <div class="course-code">${course.code} • ${course.year} • ${course.period}</div>
+          <div class="course-name">${course.name}</div>
+          <div class="course-meta">${course.credits} ${course.credits === 1 ? "crédito" : "créditos"} • Pre-req: ${course.prereq}</div>
+        </div>
+        <div class="course-actions">
+          <button type="button" class="btn-term ${inTerm ? "in-term" : ""}" onclick="toggleCourseInTerm('${course.code}')">
+            ${inTerm ? "✓ En cuatrimestre" : "+ Cuatrimestre"}
+          </button>
+          <span class="pill ${pillClass}">${pillText}</span>
+          <select class="grade-select" onchange="setGrade('${course.code}', this.value)">
+            <option value="" ${grade === "" ? "selected" : ""}>-- Literal --</option>
+            <option value="A" ${grade === "A" ? "selected" : ""}>A (4.0)</option>
+            <option value="B+" ${grade === "B+" ? "selected" : ""}>B+ (3.5)</option>
+            <option value="B" ${grade === "B" ? "selected" : ""}>B (3.0)</option>
+            <option value="C+" ${grade === "C+" ? "selected" : ""}>C+ (2.5)</option>
+            <option value="C" ${grade === "C" ? "selected" : ""}>C (2.0)</option>
+            <option value="F" ${grade === "F" ? "selected" : ""}>F (0.0)</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderTermSection() {
+  const selectEl = document.getElementById("termCourseSelect");
+  const available = PENSUM.filter(c => !currentTermSim[c.code]);
+
+  if (available.length === 0) {
+    selectEl.innerHTML = `<option value="">Ya agregaste todas las materias</option>`;
+  } else {
+    selectEl.innerHTML = `<option value="">-- Selecciona una materia del pensum --</option>` +
+      available.map(c => `<option value="${c.code}">${c.code} - ${c.name} (${c.credits} cr.)</option>`).join("");
+  }
+
+  const termCodes = Object.keys(currentTermSim);
+  const termListEl = document.getElementById("termCoursesList");
+
+  if (termCodes.length === 0) {
+    termListEl.innerHTML = `<div class="course-row"><p>No has agregado materias a este cuatrimestre. Elige una arriba o toca <strong>+ Cuatrimestre</strong> en el pensum.</p></div>`;
+  } else {
+    termListEl.innerHTML = termCodes.map(code => {
+      const course = PENSUM.find(c => c.code === code);
+      if (!course) return "";
+      const simGrade = currentTermSim[code] || "A";
+      return `
+        <div class="course-row">
+          <div class="course-main">
+            <div class="course-code">${course.code} • ${course.year} • ${course.period}</div>
+            <div class="course-name">${course.name}</div>
+            <div class="course-meta">${course.credits} ${course.credits === 1 ? "crédito" : "créditos"}</div>
+          </div>
+          <div class="course-actions">
+            <select class="grade-select" onchange="setSimGrade('${course.code}', this.value)">
+              <option value="A" ${simGrade === "A" ? "selected" : ""}>Nota esperada: A (4.0)</option>
+              <option value="B+" ${simGrade === "B+" ? "selected" : ""}>Nota esperada: B+ (3.5)</option>
+              <option value="B" ${simGrade === "B" ? "selected" : ""}>Nota esperada: B (3.0)</option>
+              <option value="C+" ${simGrade === "C+" ? "selected" : ""}>Nota esperada: C+ (2.5)</option>
+              <option value="C" ${simGrade === "C" ? "selected" : ""}>Nota esperada: C (2.0)</option>
+              <option value="F" ${simGrade === "F" ? "selected" : ""}>Nota esperada: F (0.0)</option>
+            </select>
+            <button type="button" class="btn-remove" onclick="removeFromTerm('${course.code}')">Quitar</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  updateTermSimulation();
+}
+
+function updateTermSimulation() {
+  const { weightedPoints, gradedCredits, gpa } = getHistoricalStats();
+  document.getElementById("simCurrentGpa").textContent = gpa.toFixed(2);
+  document.getElementById("simCurrentCredits").textContent = `${gradedCredits} créditos cursados`;
+
+  const termCourses = Object.keys(currentTermSim)
+    .map(code => PENSUM.find(c => c.code === code))
+    .filter(Boolean);
+
+  if (termCourses.length === 0) {
+    document.getElementById("simTermGpa").textContent = "0.00";
+    document.getElementById("simTermCredits").textContent = "0 créditos inscritos";
+    document.getElementById("simProjectedGpa").textContent = gpa.toFixed(2);
+    document.getElementById("simProjectedHonor").textContent = "Agrega materias para proyectar";
+    const goalBox = document.getElementById("goalAnalysis");
+    goalBox.className = "goal-result";
+    goalBox.textContent = "Agrega las materias que estás cursando este cuatrimestre para calcular cuántas necesitas pasar en A y qué pasa si sacas B.";
+    return;
+  }
+
+  let simPoints = 0;
+  let simCredits = 0;
+  let countA = 0;
+  let countB = 0;
+
+  termCourses.forEach(c => {
+    const g = currentTermSim[c.code] || "A";
+    if (g === "A") countA += 1;
+    if (g === "B" || g === "B+") countB += 1;
+    simPoints += (GRADE_POINTS[g] || 0) * c.credits;
+    simCredits += c.credits;
+  });
+
+  const termGpa = simCredits > 0 ? (simPoints / simCredits) : 0;
+  const totalCombinedCredits = gradedCredits + simCredits;
+  const projectedGpa = totalCombinedCredits > 0 ? ((weightedPoints + simPoints) / totalCombinedCredits) : 0;
+
+  document.getElementById("simTermGpa").textContent = termGpa.toFixed(2);
+  document.getElementById("simTermCredits").textContent = `${simCredits} créditos (${countA} en A, ${countB} en B/B+)`;
+  document.getElementById("simProjectedGpa").textContent = projectedGpa.toFixed(2);
+  document.getElementById("simProjectedHonor").textContent = getHonorLabel(projectedGpa);
+
+  const targetGpa = parseFloat(document.getElementById("targetGpaSelect").value || "3.50");
+  const goalBox = document.getElementById("goalAnalysis");
+
+  const sortedByCredits = [...termCourses].sort((a, b) => b.credits - a.credits);
+  let minAFound = -1;
+  let minACourses = [];
+
+  for (let k = 0; k <= sortedByCredits.length; k++) {
+    let testPoints = 0;
+    for (let i = 0; i < sortedByCredits.length; i++) {
+      const pts = i < k ? 4.0 : 3.0;
+      testPoints += pts * sortedByCredits[i].credits;
+    }
+    const testCombinedGpa = (weightedPoints + testPoints) / totalCombinedCredits;
+    if (testCombinedGpa >= targetGpa - 0.0001) {
+      minAFound = k;
+      minACourses = sortedByCredits.slice(0, k).map(c => c.code);
+      break;
+    }
+  }
+
+  const allAGpa = (weightedPoints + simCredits * 4.0) / totalCombinedCredits;
+  const allBGpa = (weightedPoints + simCredits * 3.0) / totalCombinedCredits;
+
+  if (minAFound === 0) {
+    goalBox.className = "goal-result ok";
+    goalBox.innerHTML = `Con tu simulación actual tu índice quedaría en <strong>${projectedGpa.toFixed(2)}</strong>. Incluso si pasas todas estas materias en <strong>B (3.0)</strong>, tu índice acumulado sería <strong>${allBGpa.toFixed(2)}</strong> y alcanzas tu meta de <strong>${targetGpa.toFixed(2)}</strong>.`;
+  } else if (minAFound > 0) {
+    const allowedB = termCourses.length - minAFound;
+    goalBox.className = "goal-result ok";
+    goalBox.innerHTML = `Con tu selección actual tu índice quedará en <strong>${projectedGpa.toFixed(2)}</strong>. Para alcanzar <strong>${targetGpa.toFixed(2)}</strong> (asumiendo B en las demás), necesitas pasar al menos <strong>${minAFound} de ${termCourses.length} materias en A</strong> (por ejemplo: ${minACourses.join(", ")}) y puedes sacar <strong>B</strong> en hasta <strong>${allowedB}</strong>.`;
+  } else {
+    goalBox.className = "goal-result warn";
+    goalBox.innerHTML = `Con tu selección actual tu índice quedará en <strong>${projectedGpa.toFixed(2)}</strong>. Si sacas <strong>A en todas (${termCourses.length})</strong> este cuatrimestre, tu índice subirá a <strong>${allAGpa.toFixed(2)}</strong> (si sacas B en todas, quedará en <strong>${allBGpa.toFixed(2)}</strong>).`;
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const savedStudent = safeGet("active_student");
+  if (savedStudent) {
+    try {
+      currentStudent = JSON.parse(savedStudent);
+      if (currentStudent && currentStudent.name && currentStudent.matricula) {
+        const savedGrades = safeGet("grades_" + currentStudent.matricula);
+        studentGrades = savedGrades ? JSON.parse(savedGrades) : {};
+        const savedTerm = safeGet("term_" + currentStudent.matricula);
+        currentTermSim = savedTerm ? JSON.parse(savedTerm) : {};
+        openApp();
+      }
+    } catch (e) {
+      safeRemove("active_student");
+    }
+  }
+});
+</script>
+</body>
+</html>
